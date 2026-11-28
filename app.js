@@ -201,7 +201,7 @@ function render() {
   const done = Object.keys(taken).filter((k) => meds.some((m) => k.startsWith(m.brand + "|"))).length;
   $("bar").style.width = total ? `${Math.round((done / total) * 100)}%` : "0";
   $("adh").textContent = `Doses marked taken today: ${done} of ${total}`;
-  $("log").innerHTML = Object.entries(taken).map(([k, t]) => {
+  $("log").innerHTML = Object.entries(taken).filter(([k]) => meds.some((m) => k.startsWith(m.brand + "|"))).map(([k, t]) => {
     const [b, sl] = k.split("|");
     return `<li>✓ ${esc(b)}, ${L.times[sl]} dose, marked at ${t}</li>`;
   }).join("");
