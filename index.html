@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DawaSathi · medicine companion</title>
+<meta name="description" content="DawaSathi reads a prescription photo, builds a dose plan, flags risky combinations and reminds in English, Hindi or Telugu.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230E8F6E'/><path d='M20 40l24-24a8 8 0 0111 11L31 51a8 8 0 01-11-11z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><b>DawaSathi</b><small>Your medicine companion</small></div></div>
+  <div class="controls">
+    <label class="sel"><span class="lbl">Language</span>
+      <select id="lang" aria-label="Reminder language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select>
+    </label>
+    <button id="theme" class="ghost" aria-label="Switch light or dark theme">◐</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="phone" aria-label="Chat with DawaSathi">
+    <div class="phone-head"><span class="avatar">DS</span><div><b>DawaSathi</b><small id="status">online</small></div></div>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <div class="composer">
+      <label class="btn icon" title="Send a prescription photo">📷<input id="file" type="file" accept="image/*" hidden></label>
+      <button id="sample" class="btn">Use sample prescription</button>
+      <button id="type" class="btn ghost">Type it</button>
+    </div>
+    <div id="typebox" class="typebox" hidden>
+      <textarea id="rxtext" rows="5" placeholder="e.g. Tab Glycomet 500 mg 1-0-1 after food x 30 days"></textarea>
+      <button id="rxgo" class="btn">Read this</button>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="card" id="plancard">
+      <h2>Today's plan</h2>
+      <p class="muted" id="planempty">Send a prescription to see the plan.</p>
+      <div id="plan" class="plan"></div>
+    </div>
+    <div class="card" id="flagcard">
+      <h2>Safety checks</h2>
+      <div id="flags"><p class="muted">No medicines yet.</p></div>
+    </div>
+    <div class="card">
+      <h2>Caregiver view</h2>
+      <div class="meter"><div id="bar"></div></div>
+      <p id="adh" class="muted">Doses marked taken today: 0 of 0</p>
+      <ul id="log" class="log"></ul>
+    </div>
+    <p class="disclaimer">Prototype for Innovate India Hackathon 2026. DawaSathi never changes a dose; it only reminds and asks you to check flagged combinations with a doctor or pharmacist. The medicine list is a small demo set. Everything stays in this browser.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
