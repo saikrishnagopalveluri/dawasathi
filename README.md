@@ -4,8 +4,8 @@ DawaSathi reads a prescription photo, turns it into a simple daily plan, flags r
 
 Built for **Innovate India Hackathon 2026**, Round 2 (Healthcare & Medical Technology) by Veluri Sai Krishna Gopal, ICFAI Business School, Hyderabad.
 
-- **Live demo:** https://dawasathi.vercel.app
-- **Demo video:** https://dawasathi.vercel.app/demo.mp4
+- **Live demo:** https://dawasathi-blush.vercel.app
+- **Demo video:** https://dawasathi-blush.vercel.app/demo.mp4
 
 ## What it does
 

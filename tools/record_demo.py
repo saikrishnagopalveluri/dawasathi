@@ -61,7 +61,7 @@ with sync_playwright() as p:
     pg.locator('[data-a="yes"]').last.click()
     pg.wait_for_timeout(1500)
     cap(pg, "A high-risk combination: DawaSathi never changes a dose, it tells you to check first", 5000)
-    cap(pg, "DawaSathi · Innovate India Hackathon 2026 · dawasathi.vercel.app", 3500)
+    cap(pg, "DawaSathi · Innovate India Hackathon 2026 · dawasathi-blush.vercel.app", 3500)
     ctx.close()
     b.close()
 
